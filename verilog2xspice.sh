@@ -119,7 +119,8 @@ done
 SUBCKT_PORTS="VDD VSS ${SUBCKT_PORTS% }"
 
 # ---------- 4. Build wrapped SPICE file ----------
-STD_CELL_SPICE=$(find "$STDCELL_DIR" -type f -name "*.spice" -print -quit)
+SPICE_LIB=*${SPICE_LIB}.spice
+STD_CELL_SPICE=$(find "$STDCELL_DIR" -type f -name "$SPICE_LIB" -print -quit)
 {
     awk '
         /^[[:space:]]*[XV][0-9]+/ { exit }
